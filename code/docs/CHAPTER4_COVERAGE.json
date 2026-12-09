@@ -1,0 +1,104 @@
+[
+  {
+    "example": "4.1",
+    "check": "Modus ponens: residue and basic replacement.",
+    "instances": 1,
+    "source_file": "chapter4_examples_tests.pl"
+  },
+  {
+    "example": "4.2",
+    "check": "Replacement within a compound formula.",
+    "instances": 1,
+    "source_file": "chapter4_examples_tests.pl"
+  },
+  {
+    "example": "4.3",
+    "check": "Modus tollens.",
+    "instances": 1,
+    "source_file": "chapter4_examples_tests.pl"
+  },
+  {
+    "example": "4.4",
+    "check": "Hypothetical syllogism.",
+    "instances": 1,
+    "source_file": "chapter4_examples_tests.pl"
+  },
+  {
+    "example": "4.5",
+    "check": "Disjunctive syllogism.",
+    "instances": 1,
+    "source_file": "chapter4_examples_tests.pl"
+  },
+  {
+    "example": "4.6",
+    "check": "Constructive dilemma in two replacements.",
+    "instances": 1,
+    "source_file": "chapter4_examples_tests.pl"
+  },
+  {
+    "example": "4.7",
+    "check": "Destructive dilemma in two replacements.",
+    "instances": 1,
+    "source_file": "chapter4_examples_tests.pl"
+  },
+  {
+    "example": "4.8",
+    "check": "Implication and a negative residue.",
+    "instances": 1,
+    "source_file": "chapter4_examples_tests.pl"
+  },
+  {
+    "example": "4.9",
+    "check": "Replacement in an antecedent.",
+    "instances": 1,
+    "source_file": "chapter4_examples_tests.pl"
+  },
+  {
+    "example": "4.10",
+    "check": "Residue of a compound visitor.",
+    "instances": 1,
+    "source_file": "chapter4_examples_tests.pl"
+  },
+  {
+    "example": "4.11",
+    "check": "Reversed host and visitor roles.",
+    "instances": 1,
+    "source_file": "chapter4_examples_tests.pl"
+  },
+  {
+    "example": "4.12",
+    "check": "Self-replacement: result not (b implies a).",
+    "instances": 1,
+    "source_file": "chapter4_examples_tests.pl"
+  },
+  {
+    "example": "4.13",
+    "check": "Unmarked cycle and marked refutation in both orientations.",
+    "instances": 3,
+    "source_file": "chapter4_examples_tests.pl"
+  },
+  {
+    "example": "4.14",
+    "check": "First-order refutation in both orientations; distinct universal variables.",
+    "instances": 2,
+    "source_file": "chapter4_examples_tests.pl"
+  },
+  {
+    "example": "4.15",
+    "check": "Marked sequence, reduction, and search for this case.",
+    "instances": 2,
+    "source_file": "chapter4_examples_tests.pl"
+  },
+  {
+    "example": "4.16",
+    "check": "Ancestor retention, internal reduction, and search for this case.",
+    "instances": 2,
+    "source_file": "chapter4_examples_tests.pl"
+  },
+  {
+    "example": "4.17",
+    "check": "Corrected negative context and paths to the occurrence and continuation.",
+    "instances": 2,
+    "source_file": "chapter4_examples_tests.pl"
+  }
+]

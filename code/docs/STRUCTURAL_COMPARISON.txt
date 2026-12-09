@@ -1,0 +1,6 @@
+VERSION {"$tag":"bindings","V":{"$t":"t","swi":[[10,1,14,[]]]},"success":true}
+LOAD {"$tag":"bindings","success":true}
+COMPILE LOG
+
+GOAL verify_translation(Files,Terms) RESULT {"$tag":"bindings","E":{"$t":"v","v":47},"Files":20,"Terms":579,"success":true} MS 19
+
