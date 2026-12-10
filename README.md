@@ -1,51 +1,30 @@
-# MSEL — versão 1.0 (edição histórica da tese)
+# MSEL Lean — v20 (0.20.0), public book companion
 
-**MSEL — Método de Simplificação por Eliminação de Literais**  
-Autor original: **Pedro Porfirio Muniz Farias**.
+Author: Pedro Porfírio Muniz Farias.
 
-Esta versão 1.0 preserva o **núcleo em inglês, convertido de Arity Prolog para SWI-Prolog/SWISH**, conforme reproduzido no **Apêndice C — “MSEL Core: English Prolog Source”** da tradução inglesa da tese *Theorem Proving Using Simplification by Literal Elimination*, edição de **13 de setembro de 2026**, acompanhada de quatro apêndices.
+This branch is a separate, frozen source snapshot accompanying *Automated Reasoning by Literal Elimination: The MSEL Method: Theory, Implementation and Formalization*, first book edition. It contains the 78 mathematical Lean modules of v20, pinned build configuration, historical v20 verification logs and manifest, the v20 technical report, the finite sanity-test files and the technical reuse guide and example. It does not publish the private development repository, its history, or the copyrighted book manuscript.
 
-O código de referência encontra-se em **[`code/`](code/)**, conservando os mesmos caminhos usados nos anexos da tese:
+The historical Prolog implementation (v1.0) remains on the default branch of this repository.
 
-| Arquivo | Função |
-| --- | --- |
-| [`code/msel.pl`](code/msel.pl) | Núcleo principal, com `include` dos demais módulos |
-| [`code/src/formula_store.pl`](code/src/formula_store.pl) | Armazenamento de fórmulas e literais |
-| [`code/src/base_initialization.pl`](code/src/base_initialization.pl) | Inicialização e preparação da base |
-| [`code/src/skolem.pl`](code/src/skolem.pl) | Substituições e termos de Skolem |
-| [`code/msel_swish.pl`](code/msel_swish.pl) | Núcleo consolidado para SWISH |
+## Provenance and scope
 
-O diretório `code/` também contém a documentação, os exemplos, os testes do capítulo 4 e a suíte de regressão da **mesma edição histórica**. Esses arquivos auxiliares não fazem parte das quatro listagens do Apêndice C, mas acompanham o pacote-fonte original utilizado para produzi-lo. Nenhum arquivo do núcleo foi modificado para esta publicação.
+The mathematical files are copied without edits from v20 documentation commit `ba8d6b1bcefd95d70ea36fe043a8e706bbfaeeec`. The archived verification manifest describes the original full development package; historical reports and book manuscripts outside the selected source snapshot are intentionally not included. The verification logs are historical evidence, not a new verification run for this public snapshot.
 
-## Utilização
+The final theorem is `MSEL.Completeness.refutable_iff_unsatisfiable`: for universally closed, initially unmarked inputs in the specified NNF representation, the MGU-checked source calculus has a refutation iff the premises are unsatisfiable under the stated semantics. The recorded audits report successful Windows and Linux builds and Linux kernel acceptance, with the classical axioms propext, Quot.sound and Classical.choice. This does not verify the executable Prolog program, its search/pruning strategies, arbitrary-input preprocessing, or the stronger designated-start/input-visitor restriction of the book's Theorem A.2. The archived Linux logs also contain dependency-local-change warnings; a fresh clean build against the pinned dependency revisions is recommended for independent reproduction.
 
-Em uma instalação do SWI-Prolog, a partir da raiz do repositório:
+## Reproduce
+
+Install elan and the pinned Lean 4.35.0 toolchain. The checked-in lake-manifest.json pins Mathlib and other dependencies. From the root of this branch, use:
 
 ```sh
-cd code
-swipl -q -s tests/run_all.pl -g run_all_tests -t halt
+lake exe cache get Mathlib/Topology/Compactness/Compact.lean Mathlib/Topology/Clopen.lean
+lake build
+lake env lean docs/reuse/PartialReuse.lean
+lake check
 ```
 
-Ou no interpretador:
+Retain the committed manifest to reproduce the pinned revisions. For details, see V20_REPORT.md, docs/reuse/ and verification-v20/. No third-party dependency source or build cache is distributed here; dependencies retain their own licences.
 
-```prolog
-?- [msel].
-?- prove(true, empty_base, 2, Outcome).
-% Outcome = proved.
-```
+## Licence
 
-Veja o [manual da edição](code/README.md) para criar bases, executar exemplos e interpretar os resultados. **Uma busca limitada sem prova não é evidência de falsidade.** O uso da estratégia de conjunto de suporte pressupõe que a base externa ao suporte seja satisfatível.
-
-## Identificação e proveniência
-
-- **Versão desta publicação:** `1.0`.
-- **Fonte:** pacote `MSEL_English_Overleaf.zip`, diretório `code/`, usado na edição inglesa da tese de 13/09/2026.
-- **Correspondência com a tese:** o arquivo `source_listings.tex` do pacote original inclui exatamente as quatro fontes acima; o Apêndice C identifica os arquivos como listagens geradas a partir das fontes executáveis.
-- **Idioma:** nomes e documentação do código em inglês, tal como no Apêndice C.
-- **Escopo:** versão de referência histórica, **anterior às modificações posteriores para leitura de problemas TPTP e outros aprimoramentos**. Estes não foram incorporados à versão 1.0.
-- **Código Lean:** mantido separadamente no repositório `MSEL-Lean`; não é parte deste núcleo Prolog.
-- **Integridade:** os hashes SHA-256 do pacote constam em [`SOURCE_SHA256SUMS.txt`](SOURCE_SHA256SUMS.txt).
-
-Esta publicação identifica o código da edição da tese. Não equivale a uma certificação formal da implementação ou à comprovação de completude da estratégia de busca.
-
-Nenhuma licença de software foi acrescentada por inferência; os direitos permanecem com seus titulares até que uma licença seja definida pelo autor.
+The MSEL software and formalization source in this snapshot is licensed under MIT (see LICENSE). The book, its literary text, figures and appendices as editorial works remain all rights reserved; their inclusion of MIT software does not change the software licence. Third-party material retains its own rights.

@@ -1,0 +1,178 @@
+import MSEL_Thesis_Syntax
+
+/-!
+Independent source rule relation, then a proved simulation into unchanged v9.
+The premises and outputs are original-syntax formulas, not target derivations.
+Complementarity, freshness, orientation and unification are syntactic checks.
+Uniform substitution includes ancestor metadata and the entire result.
+
+Coverage: marked/unmarked expansion, scoped contraction, discharge of a whole
+false continuation. General Boolean constant simplification is NOT a rule of
+this fragment: v9's target lacks such a constructor. See V10_REPORT.md.
+-/
+namespace MSEL.Thesis
+universe u v w
+open FirstOrder
+
+def substitute {Func : Type u} {Pred : Type v} (θ : Nat → Term Func)
+    (f : Source (Atom Func Pred)) := f.mapAtoms (Atom.subst θ)
+
+theorem nnf_substitute {Func : Type u} {Pred : Type v}
+    (θ : Nat → Term Func) (f : Source (Atom Func Pred)) :
+    (substitute θ f).nnf true = ScopedFO.subst θ (f.nnf true) :=
+  Source.nnf_mapAtoms (Atom.subst θ) f true
+
+/-- Definitions 4.3/4.4 before arbitrary Boolean simplification.
+`contract` takes an explicit path INSIDE the selected ancestor's continuation.
+Substitution applies to the whole resulting formula, including outer branches.
+Oriented source premises ensure every pre-existing mark retains its identity
+on translation; no equality with a target inference is a rule hypothesis. -/
+inductive Rule {Func : Type u} {Pred : Type v} :
+    List (Source (Atom Func Pred)) → Source (Atom Func Pred) → Prop where
+  | unmarked (θ : Nat → Term Func) (h v : Path (Atom Func Pred))
+      (s t : Bool) (a b : Atom Func Pred)
+      (comp : v.effectiveSign t = !(h.effectiveSign s))
+      (unifies : Atom.subst θ a = Atom.subst θ b) :
+      Rule [h.fill (.lit s a), v.fill (.lit t b)]
+        (substitute θ (h.insert (v.insert .falsum)))
+  | marked (θ : Nat → Term Func) (h v : Path (Atom Func Pred))
+      (id : Nat) (s t : Bool) (a b : Atom Func Pred)
+      (comp : v.effectiveSign t = !(h.effectiveSign s))
+      (unifies : Atom.subst θ a = Atom.subst θ b)
+      (hh : (h.fill (.lit s a)).Oriented true)
+      (hv : (v.fill (.lit t b)).Oriented true)
+      (fresh : id ∉ ((h.fill (.lit s a)).ids ++ (v.fill (.lit t b)).ids)) :
+      Rule [h.fill (.lit s a), v.fill (.lit t b)]
+        (substitute θ (h.markedInsert id s a (v.insert .falsum)))
+  | contract (θ : Nat → Term Func) (outer within : Path (Atom Func Pred))
+      (id : Nat) (s t : Bool) (a b : Atom Func Pred)
+      (comp : within.effectiveSign t = !(outer.effectiveSign s))
+      (unifies : Atom.subst θ a = Atom.subst θ b) :
+      Rule [outer.markedInsert id s a (within.fill (.lit t b))]
+        (substitute θ (outer.markedInsert id s a (within.insert .falsum)))
+  | reduce (outer : Path (Atom Func Pred)) (id : Nat) (s : Bool)
+      (a : Atom Func Pred) :
+      Rule [outer.markedInsert id s a .falsum] (outer.insert .falsum)
+
+theorem rule_simulation {Func : Type u} {Pred : Type v}
+    (Δ : ScopedFormula (Atom Func Pred) → Prop)
+    {xs : List (Source (Atom Func Pred))} {y : Source (Atom Func Pred)}
+    (r : Rule xs y)
+    (hp : ∀ x, x ∈ xs → ScopedFO.Derives Δ (x.nnf true)) :
+    ScopedFO.Derives Δ (y.nnf true) := by
+  cases r with
+  | unmarked θ h v s t a b comp unifies =>
+      have hh := hp (h.fill (.lit s a)) (by simp)
+      have hv := hp (v.fill (.lit t b)) (by simp)
+      rw [Path.nnf_selected] at hh hv
+      rw [comp] at hv
+      rw [nnf_substitute, Path.nnf_insert, Path.nnf_insert]
+      exact ScopedFO.Derives.unmarked θ (h.nnf true) (v.nnf true)
+        (h.effectiveSign s) a b unifies hh hv
+  | marked θ h v id s t a b comp unifies ho vo fresh =>
+      have hh := hp (h.fill (.lit s a)) (by simp)
+      have hv := hp (v.fill (.lit t b)) (by simp)
+      have hf : id ∉ (ScopedFormula.ids ((h.nnf true).fill
+          (.lit (h.effectiveSign s) a)) ++
+          ScopedFormula.ids ((v.nnf true).fill (.lit (!(h.effectiveSign s)) b))) := by
+        rw [← comp, ← Path.nnf_selected, ← Path.nnf_selected,
+          Source.nnf_ids _ true ho, Source.nnf_ids _ true vo]
+        exact fresh
+      rw [Path.nnf_selected] at hh hv
+      rw [comp] at hv
+      rw [nnf_substitute, Path.nnf_markedInsert, Path.nnf_insert]
+      exact ScopedFO.Derives.marked θ id (h.nnf true) (v.nnf true)
+        (h.effectiveSign s) a b unifies hf hh hv
+  | contract θ outer within id s t a b comp unifies =>
+      have hs := hp (outer.markedInsert id s a (within.fill (.lit t b))) (by simp)
+      rw [Path.nnf_markedInsert, Path.nnf_selected, comp] at hs
+      rw [nnf_substitute, Path.nnf_markedInsert, Path.nnf_insert]
+      exact ScopedFO.Derives.contract θ (outer.nnf true) (within.nnf true)
+        id (outer.effectiveSign s) a b unifies
+        (ScopedFO.Derives.instantiate θ _ hs)
+  | reduce outer id s a =>
+      have hs := hp (outer.markedInsert id s a .falsum) (by simp)
+      rw [Path.nnf_markedInsert] at hs
+      rw [Path.nnf_insert]
+      exact ScopedFO.Derives.reduce (outer.nnf true) id (outer.effectiveSign s) a hs
+
+/-- Finite source proof trees generated by the explicit rules above. -/
+theorem rule_preserves_orientation {Func : Type u} {Pred : Type v}
+    {xs : List (Source (Atom Func Pred))} {y : Source (Atom Func Pred)}
+    (r : Rule xs y) (hp : ∀ x, x ∈ xs → x.Oriented true) : y.Oriented true := by
+  cases r with
+  | unmarked θ h v s t a b comp unifies =>
+      have hh := hp (h.fill (.lit s a)) (by simp)
+      have hv := hp (v.fill (.lit t b)) (by simp)
+      have hh0 := (Path.oriented_fill h (.lit s a) true).mp hh
+      have hv0 := (Path.oriented_fill v (.lit t b) true).mp hv
+      have hh := hh0.1
+      have hv := hv0.1
+      simpa [substitute, Source.oriented_mapAtoms, Path.oriented_insert, Source.Oriented]
+        using And.intro hh hv
+  | marked θ h v id s t a b comp unifies ho vo fresh =>
+      have ho := ((Path.oriented_fill h (.lit s a) true).mp ho).1
+      have vo := ((Path.oriented_fill v (.lit t b) true).mp vo).1
+      simpa [substitute, Source.oriented_mapAtoms, Path.oriented_markedInsert,
+        Path.oriented_insert, Source.Oriented] using And.intro ho vo
+  | contract θ outer within id s t a b comp unifies =>
+      have hs := hp (outer.markedInsert id s a (within.fill (.lit t b))) (by simp)
+      rw [Path.oriented_markedInsert] at hs
+      have hs := And.intro hs.1 (((Path.oriented_fill within (.lit t b) true).mp hs.2).1)
+      simpa [substitute, Source.oriented_mapAtoms, Path.oriented_markedInsert,
+        Path.oriented_insert, Source.Oriented] using hs
+  | reduce outer id s a =>
+      have hs := hp (outer.markedInsert id s a .falsum) (by simp)
+      simpa [Path.oriented_markedInsert, Path.oriented_insert, Source.Oriented] using hs
+
+inductive Proof {Func : Type u} {Pred : Type v}
+    (Γ : Source (Atom Func Pred) → Prop) : Source (Atom Func Pred) → Prop where
+  | given (x) : Γ x → Proof Γ x
+  | step {xs y} : Rule xs y → (∀ x, x ∈ xs → Proof Γ x) → Proof Γ y
+
+theorem proof_oriented {Func : Type u} {Pred : Type v}
+    {Γ : Source (Atom Func Pred) → Prop} {y : Source (Atom Func Pred)}
+    (hΓ : ∀ x, Γ x → x.Oriented true) (h : Proof Γ y) : y.Oriented true := by
+  induction h with
+  | given x hx => exact hΓ x hx
+  | step r hp ih => exact rule_preserves_orientation r ih
+
+theorem proof_preserves_all_tags {Func : Type u} {Pred : Type v}
+    {Γ : Source (Atom Func Pred) → Prop} {y : Source (Atom Func Pred)}
+    (hΓ : ∀ x, Γ x → x.Oriented true) (h : Proof Γ y) :
+    ScopedFormula.ids (y.nnf true) = y.ids :=
+  Source.nnf_ids y true (proof_oriented hΓ h)
+
+/-- The premise translation is an image, not an assumed correspondence. -/
+def Premises {Func : Type u} {Pred : Type v}
+    (Γ : Source (Atom Func Pred) → Prop) (f : ScopedFormula (Atom Func Pred)) :=
+  ∃ x, Γ x ∧ x.nnf true = f
+
+theorem proof_simulation {Func : Type u} {Pred : Type v}
+    {Γ : Source (Atom Func Pred) → Prop} {y : Source (Atom Func Pred)}
+    (h : Proof Γ y) : ScopedFO.Derives (Premises Γ) (y.nnf true) := by
+  induction h with
+  | given x hx => exact .given _ ⟨x, hx, rfl⟩
+  | step r hp ih => exact rule_simulation (Premises _) r ih
+
+/-- Soundness for original, universally closed premises. This theorem invokes
+only the proved simulation and v9's soundness, not a correspondence axiom. -/
+theorem proof_sound {Func : Type u} {Pred : Type v} {D : Type w}
+    (I : Interpretation Func Pred D)
+    {Γ : Source (Atom Func Pred) → Prop} {y : Source (Atom Func Pred)}
+    (hΓ : ∀ x, Γ x → ∀ σ, RawFormula.eval (Atom.eval I σ) x.erase)
+    (h : Proof Γ y) : ∀ σ, RawFormula.eval (Atom.eval I σ) y.erase := by
+  have ht := ScopedFO.derives_sound I (Premises Γ) (by
+    rintro f ⟨x, hx, rfl⟩ σ
+    change Formula.eval (Atom.eval I σ) (ScopedFormula.erase (x.nnf true))
+    rw [Source.erase_nnf]
+    exact (RawFormula.nnf_correct (Atom.eval I σ) x.erase).1.mpr (hΓ x hx σ))
+    (proof_simulation h)
+  intro σ
+  apply (RawFormula.nnf_correct (Atom.eval I σ) y.erase).1.mp
+  rw [← Source.erase_nnf]
+  exact ht σ
+
+end MSEL.Thesis
+
+

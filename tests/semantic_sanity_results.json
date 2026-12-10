@@ -1,0 +1,6 @@
+{
+  "passed": true,
+  "context_inference_and_contraction_cases": 102400,
+  "raw_nnf_polarity_cases": 960,
+  "note": "Finite semantic tests only; not a Lean kernel certification."
+}

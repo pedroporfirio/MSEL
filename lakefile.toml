@@ -1,0 +1,243 @@
+name = "msel_soundness"
+version = "0.20.0"
+defaultTargets = ["MSEL_Soundness", "MSEL_FirstOrder_Soundness", "MSEL_Examples", "MSEL_FirstOrder_Semantics", "MSEL_Universal_Examples", "MSEL_Marked_Contraction", "MSEL_Raw_NNF", "MSEL_Raw_NNF_Examples", "MSEL_Derivation_Soundness", "MSEL_Operational_NNF", "MSEL_Operational_NNF_Examples", "MSEL_Scoped_Marks", "MSEL_Scoped_Derivations", "MSEL_Scoped_Examples", "MSEL_Scoped_FirstOrder", "MSEL_Tableau_Proof", "MSEL_Tableau_Examples", "MSEL_Audit", "MSEL_Thesis_Syntax", "MSEL_Thesis_Correspondence", "MSEL_Thesis_Target_Gap", "MSEL_Thesis_Examples", "MSEL_Thesis_Audit", "MSEL_Boolean_Simplification", "MSEL_Scoped_Boolean_Calculus", "MSEL_Simplification_Transport", "MSEL_Boolean_Examples", "MSEL_Boolean_Audit", "MSEL_Skolem_Reuse", "MSEL_Skolem_Bridge", "MSEL_Skolem_Examples", "MSEL_Skolem_Audit", "MSEL_Symmetric_Simplification_Examples", "MSEL_Clausal_Projection", "MSEL_Clausal_Reduction", "MSEL_Clausal_Falsification", "MSEL_Clausal_Contraction", "MSEL_Clausal_Connection", "MSEL_Clausal_Transfer", "MSEL_Clausal_Resolution", "MSEL_Resolution_Completeness", "MSEL_Ground_Completeness", "MSEL_Completeness_Audit", "MSEL_Source_Reflection", "MSEL_Source_Completeness", "MSEL_Source_Completeness_Audit", "MSEL_Original_Completeness", "MSEL_Source_Complete_Deduction", "MSEL_Substitution_Algebra", "MSEL_Local_Instance_Lifting", "MSEL_Standardize_Apart", "MSEL_Lifted_Source_Steps", "MSEL_MGU_Local_Lifting", "MSEL_Lifting_Audit", "MSEL_Global_Unification", "MSEL_Fresh_Instance_Recovery", "MSEL_Variable_Binding_MGU", "MSEL_Unification_Prefixes", "MSEL_Global_Lifting_Audit", "MSEL_Instance_Pullback", "MSEL_Instance_Boolean_Pullback", "MSEL_Instance_Proof_Invariant", "MSEL_Instance_Expansion_Lifting", "MSEL_Instance_Refutation_Reflection", "MSEL_Finite_Instance_Refutation", "MSEL_Term_Model_Instance_Bridge", "MSEL_MGU_Checked_Proofs", "MSEL_MGU_Instance_Invariant", "MSEL_MGU_Expansion_Reflection", "MSEL_MGU_Refutation_Reflection", "MSEL_MGU_Completeness_Assembly", "MSEL_FirstOrder_Completeness_Audit", "MSEL_Classical_Compactness", "MSEL_Classical_Reuse_Audit", "MSEL_Classical_Unification_Support", "MSEL_Classical_MGU_Existence", "MSEL_Completeness", "MSEL_Completeness_Final_Audit"]
+
+[[lean_lib]]
+name = "MSEL_Soundness"
+
+[[lean_lib]]
+name = "MSEL_FirstOrder_Soundness"
+
+[[lean_lib]]
+name = "MSEL_Examples"
+
+[[lean_lib]]
+name = "MSEL_FirstOrder_Semantics"
+
+[[lean_lib]]
+name = "MSEL_Universal_Examples"
+
+[[lean_lib]]
+name = "MSEL_Marked_Contraction"
+
+[[lean_lib]]
+name = "MSEL_Raw_NNF"
+
+[[lean_lib]]
+name = "MSEL_Raw_NNF_Examples"
+
+[[lean_lib]]
+name = "MSEL_Derivation_Soundness"
+
+[[lean_lib]]
+name = "MSEL_Operational_NNF"
+
+[[lean_lib]]
+name = "MSEL_Operational_NNF_Examples"
+
+[[lean_lib]]
+name = "MSEL_Scoped_Marks"
+
+[[lean_lib]]
+name = "MSEL_Scoped_Derivations"
+
+[[lean_lib]]
+name = "MSEL_Scoped_Examples"
+
+[[lean_lib]]
+name = "MSEL_Scoped_FirstOrder"
+
+[[lean_lib]]
+name = "MSEL_Audit"
+
+[[lean_lib]]
+name = "MSEL_Tableau_Proof"
+
+[[lean_lib]]
+name = "MSEL_Tableau_Examples"
+
+[[lean_lib]]
+name = "MSEL_Thesis_Syntax"
+
+[[lean_lib]]
+name = "MSEL_Thesis_Correspondence"
+
+[[lean_lib]]
+name = "MSEL_Thesis_Target_Gap"
+
+[[lean_lib]]
+name = "MSEL_Thesis_Examples"
+
+[[lean_lib]]
+name = "MSEL_Thesis_Audit"
+
+[[lean_lib]]
+name = "MSEL_Boolean_Simplification"
+
+[[lean_lib]]
+name = "MSEL_Scoped_Boolean_Calculus"
+
+[[lean_lib]]
+name = "MSEL_Simplification_Transport"
+
+[[lean_lib]]
+name = "MSEL_Boolean_Examples"
+
+[[lean_lib]]
+name = "MSEL_Boolean_Audit"
+
+[[lean_lib]]
+name = "MSEL_Skolem_Reuse"
+
+[[lean_lib]]
+name = "MSEL_Skolem_Bridge"
+
+[[lean_lib]]
+name = "MSEL_Skolem_Examples"
+
+[[lean_lib]]
+name = "MSEL_Skolem_Audit"
+
+[[lean_lib]]
+name = "MSEL_Symmetric_Simplification_Examples"
+
+[[lean_lib]]
+name = "MSEL_Clausal_Projection"
+
+[[lean_lib]]
+name = "MSEL_Clausal_Reduction"
+
+[[lean_lib]]
+name = "MSEL_Clausal_Falsification"
+
+[[lean_lib]]
+name = "MSEL_Clausal_Contraction"
+
+[[lean_lib]]
+name = "MSEL_Clausal_Connection"
+
+[[lean_lib]]
+name = "MSEL_Clausal_Transfer"
+
+[[lean_lib]]
+name = "MSEL_Clausal_Resolution"
+
+[[lean_lib]]
+name = "MSEL_Resolution_Completeness"
+
+[[lean_lib]]
+name = "MSEL_Ground_Completeness"
+
+
+[[lean_lib]]
+name = "MSEL_Completeness_Audit"
+
+[[lean_lib]]
+name = "MSEL_Source_Reflection"
+
+[[lean_lib]]
+name = "MSEL_Source_Completeness"
+
+[[lean_lib]]
+name = "MSEL_Source_Completeness_Audit"
+
+[[lean_lib]]
+name = "MSEL_Original_Completeness"
+
+[[lean_lib]]
+name = "MSEL_Source_Complete_Deduction"
+
+[[lean_lib]]
+name = "MSEL_Substitution_Algebra"
+
+[[lean_lib]]
+name = "MSEL_Local_Instance_Lifting"
+
+[[lean_lib]]
+name = "MSEL_Standardize_Apart"
+
+[[lean_lib]]
+name = "MSEL_Lifted_Source_Steps"
+
+[[lean_lib]]
+name = "MSEL_MGU_Local_Lifting"
+
+[[lean_lib]]
+name = "MSEL_Lifting_Audit"
+
+[[lean_lib]]
+name = "MSEL_Global_Unification"
+
+[[lean_lib]]
+name = "MSEL_Fresh_Instance_Recovery"
+
+[[lean_lib]]
+name = "MSEL_Variable_Binding_MGU"
+
+[[lean_lib]]
+name = "MSEL_Unification_Prefixes"
+
+[[lean_lib]]
+name = "MSEL_Global_Lifting_Audit"
+
+[[lean_lib]]
+name = "MSEL_Instance_Pullback"
+
+[[lean_lib]]
+name = "MSEL_Instance_Boolean_Pullback"
+
+[[lean_lib]]
+name = "MSEL_Instance_Proof_Invariant"
+
+[[lean_lib]]
+name = "MSEL_Instance_Expansion_Lifting"
+
+[[lean_lib]]
+name = "MSEL_Instance_Refutation_Reflection"
+
+[[lean_lib]]
+name = "MSEL_Finite_Instance_Refutation"
+
+[[lean_lib]]
+name = "MSEL_Term_Model_Instance_Bridge"
+
+[[lean_lib]]
+name = "MSEL_MGU_Checked_Proofs"
+
+[[lean_lib]]
+name = "MSEL_MGU_Instance_Invariant"
+
+[[lean_lib]]
+name = "MSEL_MGU_Expansion_Reflection"
+
+[[lean_lib]]
+name = "MSEL_MGU_Refutation_Reflection"
+
+[[lean_lib]]
+name = "MSEL_MGU_Completeness_Assembly"
+
+[[lean_lib]]
+name = "MSEL_FirstOrder_Completeness_Audit"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[lean_lib]]
+name = "MSEL_Classical_Compactness"
+
+[[lean_lib]]
+name = "MSEL_Classical_Reuse_Audit"
+
+[[lean_lib]]
+name = "MSEL_Classical_Unification_Support"
+
+[[lean_lib]]
+name = "MSEL_Classical_MGU_Existence"
+
+[[lean_lib]]
+name = "MSEL_Completeness"
+
+[[lean_lib]]
+name = "MSEL_Completeness_Final_Audit"

@@ -1,0 +1,287 @@
+⚠ [13/178] Replayed MSEL_Raw_NNF
+warning: MSEL_Raw_NNF.lean:96:10: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [nnf, eval, ih.1, hp]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: MSEL_Raw_NNF.lean:97:10: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [nnf, eval, ih.1, hp]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [19/178] Replayed MSEL_Operational_NNF
+warning: MSEL_Operational_NNF.lean:111:24: This simp argument is unused:
+  Context.fill
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [fill, nnfContext, polarity, RawFormula.nnf, ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: MSEL_Operational_NNF.lean:142:54: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [RawFormula.nnf]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: MSEL_Operational_NNF.lean:164:41: This simp argument is unused:
+  Context.fill
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [effectiveSign, RawFormula.nnf, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ℹ [35/178] Replayed MSEL_Audit
+info: MSEL_Audit.lean:17:0: 'MSEL.soundness_nnf' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MSEL_Audit.lean:18:0: 'MSEL.FirstOrder.soundness_unmarked_universally_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MSEL_Audit.lean:19:0: 'MSEL.FirstOrder.soundness_marked_universally_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MSEL_Audit.lean:20:0: 'MSEL.contraction_inside_mark' does not depend on any axioms
+info: MSEL_Audit.lean:21:0: 'MSEL.RawFormula.nnf_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MSEL_Audit.lean:22:0: 'MSEL.soundness_raw_first_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MSEL_Audit.lean:23:0: 'MSEL.RawNNFExamples.familiar_resolvent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MSEL_Audit.lean:25:0: 'MSEL.FirstOrder.derives_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MSEL_Audit.lean:26:0: 'MSEL.FirstOrder.refutation_excludes_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MSEL_Audit.lean:28:0: 'MSEL.RawContext.nnf_fill' depends on axioms: [propext]
+info: MSEL_Audit.lean:29:0: 'MSEL.RawContext.nnf_marked_insert' depends on axioms: [propext]
+info: MSEL_Audit.lean:30:0: 'MSEL.RawContext.nnf_marked_inference' depends on axioms: [propext]
+info: MSEL_Audit.lean:31:0: 'MSEL.raw_marked_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MSEL_Audit.lean:34:0: 'MSEL.ScopedContext.erase_fill' depends on axioms: [propext]
+info: MSEL_Audit.lean:35:0: 'MSEL.ScopedFormula.ids_introduce' depends on axioms: [propext]
+info: MSEL_Audit.lean:36:0: 'MSEL.scoped_contraction_equiv' depends on axioms: [propext]
+info: MSEL_Audit.lean:37:0: 'MSEL.scoped_contraction_preserves_ids' depends on axioms: [propext]
+info: MSEL_Audit.lean:38:0: 'MSEL.scoped_reduction_equiv' depends on axioms: [propext]
+info: MSEL_Audit.lean:39:0: 'MSEL.labelled_raw_nnf_erasure' depends on axioms: [propext]
+info: MSEL_Audit.lean:40:0: 'MSEL.labelled_raw_nnf_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MSEL_Audit.lean:41:0: 'MSEL.Scoped.derives_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MSEL_Audit.lean:42:0: 'MSEL.Scoped.refutation_excludes_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MSEL_Audit.lean:43:0: 'MSEL.ScopedExamples.unit_refutation' does not depend on any axioms
+info: MSEL_Audit.lean:46:0: 'MSEL.ScopedFormula.ids_mapAtoms' depends on axioms: [propext]
+info: MSEL_Audit.lean:47:0: 'MSEL.ScopedFormula.erase_mapAtoms' depends on axioms: [propext]
+info: MSEL_Audit.lean:48:0: 'MSEL.ScopedContext.map_fill' depends on axioms: [propext]
+info: MSEL_Audit.lean:49:0: 'MSEL.map_scopedContractionSource' depends on axioms: [propext]
+info: MSEL_Audit.lean:50:0: 'MSEL.ScopedFO.eval_subst' depends on axioms: [propext, Quot.sound]
+info: MSEL_Audit.lean:51:0: 'MSEL.ScopedFO.universal_instantiation' depends on axioms: [propext, Quot.sound]
+info: MSEL_Audit.lean:52:0: 'MSEL.ScopedFO.subst_ids' depends on axioms: [propext, Quot.sound]
+info: MSEL_Audit.lean:53:0: 'MSEL.ScopedFO.marked_after_unification' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MSEL_Audit.lean:54:0: 'MSEL.ScopedFO.contraction_after_unification' depends on axioms: [propext, Quot.sound]
+info: MSEL_Audit.lean:55:0: 'MSEL.ScopedFO.derives_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MSEL_Audit.lean:56:0: 'MSEL.ScopedFO.refutation_excludes_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MSEL_Audit.lean:59:0: 'MSEL.TableauProof.plug_leaf_interp' does not depend on any axioms
+info: MSEL_Audit.lean:60:0: 'MSEL.TableauProof.graft_sound' does not depend on any axioms
+info: MSEL_Audit.lean:61:0: 'MSEL.TableauProof.closing_equiv' does not depend on any axioms
+info: MSEL_Audit.lean:62:0: 'MSEL.TableauProof.elimination_sound' does not depend on any axioms
+info: MSEL_Audit.lean:63:0: 'MSEL.TableauProof.three_steps_sound' does not depend on any axioms
+info: MSEL_Audit.lean:64:0: 'MSEL.TableauProof.result_corresponds' does not depend on any axioms
+info: MSEL_Audit.lean:65:0: 'MSEL.TableauProof.soundness_via_tableaux' does not depend on any axioms
+info: MSEL_Audit.lean:66:0: 'MSEL.TableauProof.soundness_marked_via_tableaux' does not depend on any axioms
+info: MSEL_Audit.lean:67:0: 'MSEL.TableauProof.soundness_via_tableaux_after_unification' depends on axioms: [propext, Quot.sound]
+info: MSEL_Audit.lean:68:0: 'MSEL.TableauProof.soundness_via_tableaux_universally_closed' depends on axioms: [propext, Quot.sound]
+info: MSEL_Audit.lean:69:0: 'MSEL.TableauProof.Examples.sample_tableau_resolution' depends on axioms: [propext]
+ℹ [45/178] Replayed MSEL_Thesis_Audit
+info: MSEL_Thesis_Audit.lean:3:0: 'MSEL.Thesis.Source.erase_nnf' depends on axioms: [propext, Quot.sound]
+info: MSEL_Thesis_Audit.lean:4:0: 'MSEL.Thesis.Source.nnf_ids' depends on axioms: [propext, Quot.sound]
+info: MSEL_Thesis_Audit.lean:5:0: 'MSEL.Thesis.Source.nnf_mapAtoms' depends on axioms: [propext, Quot.sound]
+info: MSEL_Thesis_Audit.lean:6:0: 'MSEL.Thesis.Path.nnf_fill' depends on axioms: [propext, Quot.sound]
+info: MSEL_Thesis_Audit.lean:7:0: 'MSEL.Thesis.Path.erase_polarity' depends on axioms: [propext, Quot.sound]
+info: MSEL_Thesis_Audit.lean:8:0: 'MSEL.Thesis.Path.erase_insert' depends on axioms: [propext, Quot.sound]
+info: MSEL_Thesis_Audit.lean:9:0: 'MSEL.Thesis.Path.erase_markedInsert' depends on axioms: [propext, Quot.sound]
+info: MSEL_Thesis_Audit.lean:10:0: 'MSEL.Thesis.Path.nnf_markedInsert' depends on axioms: [propext, Quot.sound]
+info: MSEL_Thesis_Audit.lean:11:0: 'MSEL.Thesis.rule_simulation' depends on axioms: [propext, Quot.sound]
+info: MSEL_Thesis_Audit.lean:12:0: 'MSEL.Thesis.rule_preserves_orientation' depends on axioms: [propext, Quot.sound]
+info: MSEL_Thesis_Audit.lean:13:0: 'MSEL.Thesis.proof_simulation' depends on axioms: [propext, Quot.sound]
+info: MSEL_Thesis_Audit.lean:14:0: 'MSEL.Thesis.proof_preserves_all_tags' depends on axioms: [propext, Quot.sound]
+info: MSEL_Thesis_Audit.lean:15:0: 'MSEL.Thesis.proof_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MSEL_Thesis_Audit.lean:16:0: 'MSEL.Thesis.TargetGap.constant_simplification_not_derivable' depends on axioms: [propext, Quot.sound]
+info: MSEL_Thesis_Audit.lean:17:0: 'MSEL.Thesis.Examples.negative_refutation_simulates' depends on axioms: [propext, Quot.sound]
+ℹ [55/178] Replayed MSEL_Boolean_Audit
+info: MSEL_Boolean_Audit.lean:3:0: 'MSEL.Boolean.nnf_rule_equiv' depends on axioms: [propext]
+info: MSEL_Boolean_Audit.lean:4:0: 'MSEL.Boolean.rewrite_equiv' depends on axioms: [propext]
+info: MSEL_Boolean_Audit.lean:5:0: 'MSEL.Boolean.rewrite_preserves_scopes' depends on axioms: [propext]
+info: MSEL_Boolean_Audit.lean:6:0: 'MSEL.Thesis.constant_rule_simulation' depends on axioms: [propext]
+info: MSEL_Boolean_Audit.lean:7:0: 'MSEL.Thesis.simplification_simulation' depends on axioms: [propext, Quot.sound]
+info: MSEL_Boolean_Audit.lean:8:0: 'MSEL.Thesis.simplification_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MSEL_Boolean_Audit.lean:9:0: 'MSEL.Thesis.simplification_oriented' depends on axioms: [propext, Quot.sound]
+info: MSEL_Boolean_Audit.lean:10:0: 'MSEL.Thesis.simplification_preserves_scopes' depends on axioms: [propext, Quot.sound]
+info: MSEL_Boolean_Audit.lean:11:0: 'MSEL.Thesis.simplification_in_marked_continuation' depends on axioms: [propext]
+info: MSEL_Boolean_Audit.lean:12:0: 'MSEL.Thesis.simplification_after_substitution' depends on axioms: [propext, Quot.sound]
+info: MSEL_Boolean_Audit.lean:13:0: 'MSEL.Thesis.terminal_mark_equiv' depends on axioms: [propext]
+info: MSEL_Boolean_Audit.lean:14:0: 'MSEL.ScopedFOPlus.embeds_v9' depends on axioms: [propext, Quot.sound]
+info: MSEL_Boolean_Audit.lean:15:0: 'MSEL.ScopedFOPlus.derives_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MSEL_Boolean_Audit.lean:16:0: 'MSEL.Thesis.Full.step_simulation' depends on axioms: [propext, Quot.sound]
+info: MSEL_Boolean_Audit.lean:17:0: 'MSEL.Thesis.Full.proof_simulation' depends on axioms: [propext, Quot.sound]
+info: MSEL_Boolean_Audit.lean:18:0: 'MSEL.Thesis.Full.proof_preserves_all_tags' depends on axioms: [propext, Quot.sound]
+info: MSEL_Boolean_Audit.lean:19:0: 'MSEL.Thesis.Full.proof_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MSEL_Boolean_Audit.lean:20:0: 'MSEL.Thesis.Full.deduction_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MSEL_Boolean_Audit.lean:21:0: 'MSEL.Thesis.Full.deduction_refutation_excludes_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MSEL_Boolean_Audit.lean:22:0: 'MSEL.Thesis.Full.Examples.V2_true_true' depends on axioms: [propext, Quot.sound]
+info: MSEL_Boolean_Audit.lean:23:0: 'MSEL.Thesis.Full.Examples.mixed_refutation_simulates' depends on axioms: [propext, Quot.sound]
+info: MSEL_Boolean_Audit.lean:24:0: 'MSEL.Thesis.Full.Examples.shifted_copy' depends on axioms: [propext, Quot.sound]
+ℹ [63/178] Replayed MSEL_Skolem_Audit
+info: MSEL_Skolem_Audit.lean:3:0: Classical.skolem.{u, v} {α : Sort u} {b : α → Sort v} {p : (x : α) → b x → Prop} :
+  (∀ (x : α), ∃ y, p x y) ↔ ∃ f, ∀ (x : α), p x (f x)
+info: MSEL_Skolem_Audit.lean:4:0: 'Classical.skolem' depends on axioms: [Classical.choice]
+info: MSEL_Skolem_Audit.lean:5:0: 'MSEL.Skolem.witnesses' depends on axioms: [Classical.choice]
+info: MSEL_Skolem_Audit.lean:6:0: 'MSEL.Skolem.conditional_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MSEL_Skolem_Audit.lean:7:0: 'MSEL.Skolem.source_eval_embed' depends on axioms: [propext, Quot.sound]
+info: MSEL_Skolem_Audit.lean:8:0: 'MSEL.Skolem.source_eval_substitute' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MSEL_Skolem_Audit.lean:9:0: 'MSEL.Skolem.eval_skolemTerm' depends on axioms: [propext, Quot.sound]
+info: MSEL_Skolem_Audit.lean:10:0: 'MSEL.Skolem.exists_skolem_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MSEL_Skolem_Audit.lean:11:0: 'MSEL.Skolem.quantified_iff_exists_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MSEL_Skolem_Audit.lean:12:0: 'MSEL.Skolem.refutation_excludes_original_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MSEL_Skolem_Audit.lean:13:0: 'MSEL.Skolem.Examples.original_quantified_refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [65/178] Replayed MSEL_Symmetric_Simplification_Examples
+info: MSEL_Symmetric_Simplification_Examples.lean:57:0: 'MSEL.Thesis.source_conj_comm' does not depend on any axioms
+info: MSEL_Symmetric_Simplification_Examples.lean:58:0: 'MSEL.Thesis.source_disj_comm' does not depend on any axioms
+info: MSEL_Symmetric_Simplification_Examples.lean:59:0: 'MSEL.Thesis.constant_rule_simulation' depends on axioms: [propext]
+info: MSEL_Symmetric_Simplification_Examples.lean:60:0: 'MSEL.Thesis.simplification_preserves_scopes' depends on axioms: [propext, Quot.sound]
+info: MSEL_Symmetric_Simplification_Examples.lean:61:0: 'MSEL.Thesis.Full.deduction_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MSEL_Symmetric_Simplification_Examples.lean:62:0: 'MSEL.Thesis.SymmetricExamples.conjunction_refutation_simulates' depends on axioms: [propext, Quot.sound]
+⚠ [67/178] Replayed MSEL_Clausal_Projection
+warning: MSEL_Clausal_Projection.lean:155:6: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [listHolds, Witness.literals] at hp
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [79/178] Replayed MSEL_Clausal_Resolution
+warning: MSEL_Clausal_Resolution.lean:54:33: Variable name `notPivot` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _notPivot
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+ℹ [85/178] Replayed MSEL_Completeness_Audit
+info: MSEL_Completeness_Audit.lean:47:0: 'MSEL.Clausal.projection_semantics' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MSEL_Completeness_Audit.lean:48:0: 'MSEL.Clausal.falsification_witness' depends on axioms: [propext, Quot.sound]
+info: MSEL_Completeness_Audit.lean:49:0: 'MSEL.Clausal.connection_transfer' depends on axioms: [propext, Quot.sound]
+info: MSEL_Completeness_Audit.lean:50:0: 'MSEL.Clausal.ground_resolution_refutation_simulates' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MSEL_Completeness_Audit.lean:51:0: 'MSEL.Clausal.resolution_complete_finite_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MSEL_Completeness_Audit.lean:52:0: 'MSEL.Clausal.finite_ground_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MSEL_Completeness_Audit.lean:53:0: 'MSEL.Clausal.Examples.repeated_refutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MSEL_Completeness_Audit.lean:54:0: 'MSEL.Clausal.Examples.nonclausal_refutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [92/178] Replayed MSEL_Source_Completeness_Audit
+info: MSEL_Source_Completeness_Audit.lean:39:0: 'MSEL.Thesis.Reflection.SourceDerives.marked' depends on axioms: [propext, Quot.sound]
+info: MSEL_Source_Completeness_Audit.lean:40:0: 'MSEL.Thesis.Reflection.SourceDerives.contract' depends on axioms: [propext, Quot.sound]
+info: MSEL_Source_Completeness_Audit.lean:41:0: 'MSEL.Thesis.Reflection.connection_transfer' depends on axioms: [propext, Quot.sound]
+info: MSEL_Source_Completeness_Audit.lean:42:0: 'MSEL.Thesis.Reflection.finite_ground_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MSEL_Source_Completeness_Audit.lean:43:0: 'MSEL.Thesis.Reflection.finite_original_nnf_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MSEL_Source_Completeness_Audit.lean:45:0: 'MSEL.Thesis.Reflection.source_repeated_refutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [95/178] Replayed MSEL_Source_Complete_Deduction
+info: MSEL_Source_Complete_Deduction.lean:59:0: 'MSEL.Thesis.Reflection.finite_original_nnf_deduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [107/178] Replayed MSEL_Lifting_Audit
+info: MSEL_Lifting_Audit.lean:47:0: 'MSEL.Thesis.Lifting.source_compose' depends on axioms: [propext, Quot.sound]
+info: MSEL_Lifting_Audit.lean:48:0: 'MSEL.Thesis.Lifting.merge_premises' depends on axioms: [propext, Quot.sound]
+info: MSEL_Lifting_Audit.lean:49:0: 'MSEL.Thesis.Lifting.standardize_apart' depends on axioms: [propext, Quot.sound]
+info: MSEL_Lifting_Audit.lean:50:0: 'MSEL.Thesis.Lifting.unmarked_mgu_lifting' depends on axioms: [propext, Quot.sound]
+info: MSEL_Lifting_Audit.lean:51:0: 'MSEL.Thesis.Lifting.marked_mgu_lifting' depends on axioms: [propext, Quot.sound]
+info: MSEL_Lifting_Audit.lean:52:0: 'MSEL.Thesis.Lifting.contraction_mgu_lifting' depends on axioms: [propext, Quot.sound]
+info: MSEL_Lifting_Audit.lean:53:0: 'MSEL.Thesis.Lifting.Examples.binding_mgu' depends on axioms: [propext, Quot.sound]
+info: MSEL_Lifting_Audit.lean:54:0: 'MSEL.Thesis.Lifting.Examples.first_order_refutes' depends on axioms: [propext, Quot.sound]
+ℹ [117/178] Replayed MSEL_Global_Lifting_Audit
+info: MSEL_Global_Lifting_Audit.lean:78:0: 'MSEL.Thesis.Lifting.unification_run_most_general' depends on axioms: [propext, Quot.sound]
+info: MSEL_Global_Lifting_Audit.lean:79:0: 'MSEL.Thesis.Lifting.unification_run_state_factorization' depends on axioms: [propext, Quot.sound]
+info: MSEL_Global_Lifting_Audit.lean:80:0: 'MSEL.Thesis.Lifting.recover_shift_state' depends on axioms: [propext, Quot.sound]
+info: MSEL_Global_Lifting_Audit.lean:81:0: 'MSEL.Thesis.Lifting.fresh_instance_copy' depends on axioms: [propext, Quot.sound]
+info: MSEL_Global_Lifting_Audit.lean:82:0: 'MSEL.Thesis.Lifting.binding_most_general' depends on axioms: [propext, Quot.sound]
+info: MSEL_Global_Lifting_Audit.lean:83:0: 'MSEL.Thesis.Lifting.GlobalExamples.two_step_run' depends on axioms: [propext, Quot.sound]
+info: MSEL_Global_Lifting_Audit.lean:84:0: 'MSEL.Thesis.Lifting.GlobalExamples.marked_first_order_refutation' depends on axioms: [propext, Quot.sound]
+info: MSEL_Global_Lifting_Audit.lean:85:0: 'MSEL.Thesis.Lifting.GlobalExamples.marked_first_order_deduction' depends on axioms: [propext, Quot.sound]
+info: MSEL_Global_Lifting_Audit.lean:87:0: 'MSEL.Thesis.Lifting.unification_run_append' depends on axioms: [propext, Quot.sound]
+info: MSEL_Global_Lifting_Audit.lean:88:0: 'MSEL.Thesis.Lifting.prefix_residual_compatibility' depends on axioms: [propext, Quot.sound]
+ℹ [163/259] Replayed MSEL_FirstOrder_Completeness_Audit
+info: MSEL_FirstOrder_Completeness_Audit.lean:77:0: MSEL.Thesis.MGUReflection.first_order_refutation.{u, v} {Func : Type u} {Pred : Type v}
+  (existence : MSEL.Thesis.MGU.Existence Func Pred)
+  (compactness : MSEL.Thesis.InstanceReflection.PropositionalCompactness (MSEL.FirstOrder.Atom Func Pred))
+  (Γ : MSEL.Thesis.Source (MSEL.FirstOrder.Atom Func Pred) → Prop)
+  (nnf : ∀ (x : MSEL.Thesis.Source (MSEL.FirstOrder.Atom Func Pred)), Γ x → MSEL.Thesis.Reflection.InputNNF x)
+  (noModel :
+    ¬∃ I,
+        ∀ (x : MSEL.Thesis.Source (MSEL.FirstOrder.Atom Func Pred)),
+          Γ x →
+            ∀ (sigma : Nat → MSEL.FirstOrder.Term Func),
+              MSEL.RawFormula.eval (MSEL.FirstOrder.Atom.eval I sigma) x.erase) :
+  MSEL.Thesis.MGU.Proof Γ MSEL.Thesis.Source.falsum
+info: MSEL_FirstOrder_Completeness_Audit.lean:78:0: MSEL.Thesis.MGUReflection.first_order_deduction.{u, v} {Func : Type u} {Pred : Type v}
+  (existence : MSEL.Thesis.MGU.Existence Func Pred)
+  (compactness : MSEL.Thesis.InstanceReflection.PropositionalCompactness (MSEL.FirstOrder.Atom Func Pred))
+  (Γ : MSEL.Thesis.Source (MSEL.FirstOrder.Atom Func Pred) → Prop)
+  (nnf : ∀ (x : MSEL.Thesis.Source (MSEL.FirstOrder.Atom Func Pred)), Γ x → MSEL.Thesis.Reflection.InputNNF x)
+  (noModel :
+    ¬∃ I,
+        ∀ (x : MSEL.Thesis.Source (MSEL.FirstOrder.Atom Func Pred)),
+          Γ x →
+            ∀ (sigma : Nat → MSEL.FirstOrder.Term Func),
+              MSEL.RawFormula.eval (MSEL.FirstOrder.Atom.eval I sigma) x.erase) :
+  ∃ ds, MSEL.Thesis.Full.Deduction Γ ds ∧ MSEL.Thesis.Source.falsum ∈ ds
+info: MSEL_FirstOrder_Completeness_Audit.lean:79:0: 'MSEL.Thesis.InstanceReflection.derives_schematic' depends on axioms: [propext, Quot.sound]
+info: MSEL_FirstOrder_Completeness_Audit.lean:80:0: 'MSEL.Thesis.InstanceReflection.instance_refutation_reflects' depends on axioms: [propext, Quot.sound]
+info: MSEL_FirstOrder_Completeness_Audit.lean:81:0: 'MSEL.Thesis.InstanceReflection.finite_instances_refute' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MSEL_FirstOrder_Completeness_Audit.lean:82:0: 'MSEL.Thesis.InstanceReflection.model_of_all_instances' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MSEL_FirstOrder_Completeness_Audit.lean:83:0: 'MSEL.Thesis.MGU.Proof.forget' depends on axioms: [propext, Quot.sound]
+info: MSEL_FirstOrder_Completeness_Audit.lean:84:0: 'MSEL.Thesis.MGUReflection.derives_schematic' depends on axioms: [propext, Quot.sound]
+info: MSEL_FirstOrder_Completeness_Audit.lean:85:0: 'MSEL.Thesis.MGUReflection.instance_refutation_reflects' depends on axioms: [propext, Quot.sound]
+info: MSEL_FirstOrder_Completeness_Audit.lean:86:0: 'MSEL.Thesis.MGUReflection.first_order_refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MSEL_FirstOrder_Completeness_Audit.lean:87:0: 'MSEL.Thesis.InstanceReflection.Examples.reflected_instantiation_refutes' depends on axioms: [propext, Quot.sound]
+info: MSEL_FirstOrder_Completeness_Audit.lean:88:0: 'MSEL.Thesis.MGUReflection.Examples.checked_marked_refutation' depends on axioms: [propext, Quot.sound]
+⚠ [1053/1064] Replayed MSEL_Classical_Compactness
+warning: MSEL_Classical_Compactness.lean: imports `Mathlib.Topology.Compactness.Compact` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: MSEL_Classical_Compactness.lean: imports `Mathlib.Topology.Clopen` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [1055/1064] Replayed MSEL_Classical_Reuse_Audit
+info: MSEL_Classical_Reuse_Audit.lean:47:0: MSEL.ClassicalReuse.first_order_refutation.{u, v} {Func : Type u} {Pred : Type v}
+  (existence : MSEL.Thesis.MGU.Existence Func Pred) (Γ : MSEL.Thesis.Source (MSEL.FirstOrder.Atom Func Pred) → Prop)
+  (nnf : ∀ (x : MSEL.Thesis.Source (MSEL.FirstOrder.Atom Func Pred)), Γ x → MSEL.Thesis.Reflection.InputNNF x)
+  (noModel :
+    ¬∃ I,
+        ∀ (x : MSEL.Thesis.Source (MSEL.FirstOrder.Atom Func Pred)),
+          Γ x →
+            ∀ (sigma : ℕ → MSEL.FirstOrder.Term Func),
+              MSEL.RawFormula.eval (MSEL.FirstOrder.Atom.eval I sigma) x.erase) :
+  MSEL.Thesis.MGU.Proof Γ MSEL.Thesis.Source.falsum
+info: MSEL_Classical_Reuse_Audit.lean:48:0: MSEL.ClassicalReuse.first_order_refutation_any_unifier.{u, v} {Func : Type u} {Pred : Type v}
+  (Γ : MSEL.Thesis.Source (MSEL.FirstOrder.Atom Func Pred) → Prop)
+  (nnf : ∀ (x : MSEL.Thesis.Source (MSEL.FirstOrder.Atom Func Pred)), Γ x → MSEL.Thesis.Reflection.InputNNF x)
+  (noModel :
+    ¬∃ I,
+        ∀ (x : MSEL.Thesis.Source (MSEL.FirstOrder.Atom Func Pred)),
+          Γ x →
+            ∀ (sigma : ℕ → MSEL.FirstOrder.Term Func),
+              MSEL.RawFormula.eval (MSEL.FirstOrder.Atom.eval I sigma) x.erase) :
+  MSEL.Thesis.Full.Proof Γ MSEL.Thesis.Source.falsum
+info: MSEL_Classical_Reuse_Audit.lean:49:0: 'MSEL.ClassicalReuse.propositional_compactness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MSEL_Classical_Reuse_Audit.lean:50:0: 'MSEL.ClassicalReuse.first_order_refutation_any_unifier' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MSEL_Classical_Reuse_Audit.lean:51:0: 'MSEL.ClassicalReuse.first_order_refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MSEL_Classical_Reuse_Audit.lean:52:0: 'MSEL.ClassicalReuse.Examples.infinite_family_finite_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MSEL_Classical_Reuse_Audit.lean:53:0: 'MSEL.ClassicalReuse.Examples.first_order_semantic_refutation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [1057/1064] Replayed MSEL_Classical_Unification_Support
+warning: MSEL_Classical_Unification_Support.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [1061/1064] Built MSEL_Completeness (11s)
+ℹ [1063/1064] Built MSEL_Completeness_Final_Audit (9.2s)
+info: MSEL_Completeness_Final_Audit.lean:54:0: MSEL.Completeness.first_order_refutation.{u, v} {Func : Type u} {Pred : Type v}
+  (Γ : MSEL.Thesis.Source (MSEL.FirstOrder.Atom Func Pred) → Prop)
+  (nnf : ∀ (x : MSEL.Thesis.Source (MSEL.FirstOrder.Atom Func Pred)), Γ x → MSEL.Thesis.Reflection.InputNNF x)
+  (noModel :
+    ¬∃ I,
+        ∀ (x : MSEL.Thesis.Source (MSEL.FirstOrder.Atom Func Pred)),
+          Γ x →
+            ∀ (sigma : ℕ → MSEL.FirstOrder.Term Func),
+              MSEL.RawFormula.eval (MSEL.FirstOrder.Atom.eval I sigma) x.erase) :
+  MSEL.Thesis.MGU.Proof Γ MSEL.Thesis.Source.falsum
+info: MSEL_Completeness_Final_Audit.lean:55:0: MSEL.Completeness.refutable_iff_unsatisfiable.{u, v} {Func : Type u} {Pred : Type v}
+  (Γ : MSEL.Thesis.Source (MSEL.FirstOrder.Atom Func Pred) → Prop)
+  (nnf : ∀ (x : MSEL.Thesis.Source (MSEL.FirstOrder.Atom Func Pred)), Γ x → MSEL.Thesis.Reflection.InputNNF x) :
+  MSEL.Thesis.MGU.Proof Γ MSEL.Thesis.Source.falsum ↔ MSEL.Completeness.Unsatisfiable Γ
+info: MSEL_Completeness_Final_Audit.lean:56:0: 'MSEL.ClassicalUnification.list_mgu_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MSEL_Completeness_Final_Audit.lean:57:0: 'MSEL.ClassicalUnification.atom_mgu_existence' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MSEL_Completeness_Final_Audit.lean:58:0: 'MSEL.Completeness.first_order_refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MSEL_Completeness_Final_Audit.lean:59:0: 'MSEL.Completeness.first_order_deduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MSEL_Completeness_Final_Audit.lean:60:0: 'MSEL.Completeness.refutable_iff_unsatisfiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MSEL_Completeness_Final_Audit.lean:61:0: 'MSEL.Completeness.Examples.repeated_variable_mgu' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MSEL_Completeness_Final_Audit.lean:62:0: 'MSEL.Completeness.Examples.cyclic_equation_has_no_unifier' depends on axioms: [propext, Quot.sound]
+info: MSEL_Completeness_Final_Audit.lean:63:0: 'MSEL.Completeness.Examples.closed_first_order_mgu_refutation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (1064 jobs).
