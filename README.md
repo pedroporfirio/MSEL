@@ -48,4 +48,8 @@ Veja o [manual da edição](code/README.md) para criar bases, executar exemplos 
 
 Esta publicação identifica o código da edição da tese. Não equivale a uma certificação formal da implementação ou à comprovação de completude da estratégia de busca.
 
-Nenhuma licença de software foi acrescentada por inferência; os direitos permanecem com seus titulares até que uma licença seja definida pelo autor.
+## Licença e material complementar
+
+O autor aprovou a licença MIT para o software MSEL, incluindo os testes e a documentação técnica associada (ver [LICENSE](LICENSE)). O livro *Automated Reasoning by Literal Elimination: The MSEL Method: Theory, Implementation and Formalization* permanece com direitos autorais reservados, sem prejuízo da licença MIT dos trechos de software nele reproduzidos. Materiais de terceiros conservam seus próprios direitos.
+
+A versão pública independente v20 da formalização Lean, correspondente aos apêndices E e F do livro, está no [ramo lean-v20](https://github.com/pedroporfirio/MSEL/tree/lean-v20), [revisão permanente 6e7e5a3](https://github.com/pedroporfirio/MSEL/tree/6e7e5a3585c0453a635a4c1a582ca47f2f87c66d). O repositório privado de desenvolvimento não foi tornado público. A versão histórica Prolog permanece inalterada; os 32 arquivos de `code/` conservam seus identificadores e hashes originais.
